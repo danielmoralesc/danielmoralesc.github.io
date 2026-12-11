@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastModified": "2026-11-27",
+    "lastModified": "2026-12-11",
     "language": "en-GB",
     "canonicalUrl": "https://danielmoralesc.github.io/resume.json"
   },
@@ -718,6 +718,21 @@
       "date": "2027-04-21",
       "endDate": "2027-04-24",
       "type": "conference",
+      "status": "upcoming",
+      "relatedPublication": null,
+      "note": null
+    },
+    {
+      "id": "midway2027",
+      "title": "From the nation to the extractive industry: the drivers of greenhouse gas emissions in Chilean copper mining, 1844–2024",
+      "originalTitle": null,
+      "languageCode": "en",
+      "event": "Midway Seminars, Economic History Area, Public University of Navarre (UPNA)",
+      "eventUrl": null,
+      "location": "Pamplona, ES",
+      "date": "2027-02-09",
+      "endDate": null,
+      "type": "doctoral",
       "status": "upcoming",
       "relatedPublication": null,
       "note": null
