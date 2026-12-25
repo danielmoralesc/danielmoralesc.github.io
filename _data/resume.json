@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastModified": "2026-12-11",
+    "lastModified": "2026-12-25",
     "language": "en-GB",
     "canonicalUrl": "https://danielmoralesc.github.io/resume.json"
   },
@@ -718,6 +718,21 @@
       "date": "2027-04-21",
       "endDate": "2027-04-24",
       "type": "conference",
+      "status": "upcoming",
+      "relatedPublication": null,
+      "note": null
+    },
+    {
+      "id": "heal2027",
+      "title": "One industry, many paths? Chilean copper establishments and their emissions from refiner to concentrate exporter since the nineteenth century",
+      "originalTitle": null,
+      "languageCode": "en",
+      "event": "5th Seminar on the Economic History of Latin America (HEAL)",
+      "eventUrl": null,
+      "location": "Zaragoza, ES",
+      "date": "2027-02-23",
+      "endDate": null,
+      "type": "workshop",
       "status": "upcoming",
       "relatedPublication": null,
       "note": null
