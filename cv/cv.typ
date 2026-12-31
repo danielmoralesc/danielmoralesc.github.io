@@ -85,7 +85,7 @@
     #let loc = (b.location.city, b.location.region).filter(x => x != none).join(", ")
     #loc
     #h(0.5em)·#h(0.5em) #link("mailto:" + b.email, b.email)
-    #h(0.5em)·#h(0.5em) #link(b.website, b.website.replace("https://", ""))
+    #h(0.5em)·#h(0.5em) #link(b.website.trim("/", at: end) + "/?utm_campaign=cv", b.website.replace("https://", "")) // tag read by GoatCounter
     #if b.profiles.len() > 0 [
       \ #b.profiles.map(p => link(p.url, p.network)).join[#h(0.5em)·#h(0.5em)]
     ]

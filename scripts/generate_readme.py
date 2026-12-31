@@ -73,6 +73,7 @@ BRANDS = {
 DEFAULT_COLOUR = "555555"
 DOI_COLOUR = "1F6FEB"
 MAX_AUTHORS = 3
+CAMPAIGN = "github"
 
 PARTIAL_DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 
@@ -161,6 +162,11 @@ def md_link(text: str, url: str) -> str:
     return f"[{text}](<{url}>)"
 
 
+def tracked(url: str) -> str:
+    """Tag a link to the website so GoatCounter lists its visits under Campaigns."""
+    return f"{url}?utm_campaign={CAMPAIGN}"
+
+
 def doi_url(doi: str) -> str:
     return "https://doi.org/" + strip_doi(doi)
 
@@ -239,7 +245,7 @@ def section_header(data: dict) -> str:
     big = "for-the-badge"
     badges = []
     if basics.get("website"):
-        badges.append(html_badge(LABELS["website"], basics["website"], big))
+        badges.append(html_badge(LABELS["website"], tracked(basics["website"].rstrip("/") + "/"), big))
     badges += [html_badge(p["network"], p["url"], big) for p in basics.get("profiles") or []
                if p.get("url") and p["network"].lower() != "github"]
     if basics.get("email"):
@@ -327,7 +333,7 @@ def section_selected(data: dict) -> str:
         lines.append(f"- {title_md}  \n  {meta}")
     site = data["basics"].get("website")
     if site:
-        lines += ["", f"→ {md_link(LABELS['all_pubs'], site.rstrip('/') + '/publications/')}"]
+        lines += ["", f"→ {md_link(LABELS['all_pubs'], tracked(site.rstrip('/') + '/publications/'))}"]
     return "\n".join(lines)
 
 
@@ -363,7 +369,7 @@ def section_footer(data: dict) -> str:
         return f'<a href="{html.escape(url)}">{html.escape(text)}</a>'
     links = []
     if site:
-        links += [a(LABELS["full_cv"], site + "/cv/"), a(LABELS["talks"], site + "/talks/")]
+        links += [a(LABELS["full_cv"], tracked(site + "/cv/")), a(LABELS["talks"], tracked(site + "/talks/"))]
     links.append(a("resume.json", meta.get("canonicalUrl") or "resume.json"))
     return ("---\n\n<p align=\"center\"><sub>" + " · ".join(links) + "<br>"
             + LABELS["footer"].format(date=meta["lastModified"]) + "</sub></p>")
