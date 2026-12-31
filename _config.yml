@@ -155,7 +155,9 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "false" # false (default), "google", "google-universal", "google-analytics-4", "custom"
+  provider               :  "goatcounter" # false (default), "goatcounter", "google", "google-universal", "google-analytics-4", "custom"
+  goatcounter:
+    code                 :  "danielmoralesc" # https://danielmoralesc.goatcounter.com
   google:
     tracking_id          :
 
